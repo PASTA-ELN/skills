@@ -1,12 +1,12 @@
 # PASTA Skills
 
-This repository contains Codex skills for PASTA-related workflows.
+This repository contains Codex skills for PASTA-related workflows. The central public location is https://github.com/PASTA-ELN/skills.
 
 ## Available Skills
 
 ### Pasta-ELN Addon Builder
 
-Location: `pasta-eln-addon-builder/`
+Location: `pasta-eln-addon-builder/` below https://github.com/PASTA-ELN/skills.
 
 Purpose: help create, review, and troubleshoot Pasta-ELN add-ons, including file extractors, table add-ons, project add-ons, metadata extraction, style recipes, and ChatGPT web-dialog bootstrap prompts.
 

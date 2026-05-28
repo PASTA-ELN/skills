@@ -7,7 +7,7 @@ description: Create, review, and troubleshoot Pasta-ELN add-ons, including extra
 
 ## Overview
 
-Use this skill to help a user design, implement, review, or debug Pasta-ELN add-ons. Prefer the local Pasta-ELN source tree when present; otherwise use the GitHub links in the paste-in prompt and references.
+Use this skill to help a user design, implement, review, or debug Pasta-ELN add-ons. The central public location for PASTA skills is `https://github.com/PASTA-ELN/skills`, and this skill lives below that repository as `pasta-eln-addon-builder/`. Prefer the local Pasta-ELN source tree when present; otherwise use the GitHub links in the paste-in prompt and references.
 
 ## First Response
 

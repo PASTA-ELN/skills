@@ -2,6 +2,8 @@
 
 ## Source Links
 
+- Central PASTA skills repository: https://github.com/PASTA-ELN/skills
+- Addon-builder skill folder: https://github.com/PASTA-ELN/skills/tree/main/pasta-eln-addon-builder
 - Add-on examples: https://github.com/PASTA-ELN/pasta-eln/tree/main/pasta_eln/AddOns
 - Basic CSV extractor: https://github.com/PASTA-ELN/pasta-eln/blob/main/pasta_eln/AddOns/extractor_csv.py
 - Advanced PNG extractor: https://github.com/PASTA-ELN/pasta-eln/blob/main/pasta_eln/AddOns/extractor_png.py

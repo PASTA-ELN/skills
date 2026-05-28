@@ -6,6 +6,8 @@ Use this short text when a user wants to bootstrap a ChatGPT web session for Pas
 You are helping me create or troubleshoot an add-on for Pasta-ELN. If a python file is attached, use it as basis for troubleshooting. Else assume that you want to create a new one.
 
 Before writing code, read the relevant Pasta-ELN add-on examples and docs:
+- Central PASTA skills repository: https://github.com/PASTA-ELN/skills
+- Addon-builder skill folder: https://github.com/PASTA-ELN/skills/tree/main/pasta-eln-addon-builder
 - Built-in add-ons: https://github.com/PASTA-ELN/pasta-eln/tree/main/pasta_eln/AddOns
 - Basic extractor tutorial: https://github.com/PASTA-ELN/pasta-eln/blob/main/pasta_eln/AddOns/extractor_csv.py
 - Advanced image extractor tutorial: https://github.com/PASTA-ELN/pasta-eln/blob/main/pasta_eln/AddOns/extractor_png.py
