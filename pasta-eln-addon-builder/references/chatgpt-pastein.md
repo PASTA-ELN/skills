@@ -1,0 +1,27 @@
+# ChatGPT Paste-In Prompt
+
+Use this short text when a user wants to bootstrap a ChatGPT web session for Pasta-ELN add-on work. Replace `<task>` with the user's concrete request.
+
+```text
+You are helping me create or troubleshoot an add-on for Pasta-ELN. If a python file is attached, use it as basis for troubleshooting. Else assume that you want to create a new one.
+
+Before writing code, read the relevant Pasta-ELN add-on examples and docs:
+- Built-in add-ons: https://github.com/PASTA-ELN/pasta-eln/tree/main/pasta_eln/AddOns
+- Basic extractor tutorial: https://github.com/PASTA-ELN/pasta-eln/blob/main/pasta_eln/AddOns/extractor_csv.py
+- Advanced image extractor tutorial: https://github.com/PASTA-ELN/pasta-eln/blob/main/pasta_eln/AddOns/extractor_png.py
+- Project add-on example: https://github.com/PASTA-ELN/pasta-eln/blob/main/pasta_eln/AddOns/project_html_report.py
+- Pasta-ELN docs: https://pasta-eln.github.io/pasta-eln/
+
+If you cannot browse those links, ask me to paste or upload the needed files before implementing.
+
+Task: Create or troubleshoot an add-on for Pasta-ELN.
+
+Rules:
+- Match the closest built-in add-on pattern instead of inventing a new contract.
+- Always output the complete final Python add-on file. Do not output only a diff, patch, changed function, or partial snippet unless I explicitly ask for that.
+- For extractors, implement `use(filePath, style={'main':''}, saveFileName=None)` and return a dict containing `style`, `metaVendor`, `metaUser`, and optionally `image`.
+- Format `metaVendor` and `metaUser` as real Python dict/list structures with serializable primitive values. Do not return JSON strings, markdown JSON blocks, `json.dumps(...)`, or invalid JSON-style fragments.
+- For menu add-ons, include module-level `description`, `reqParameter`, and the `main(...)` signature used by the closest built-in example.
+- Explain any dependency, installation, or Pasta-ELN version assumption before relying on it.
+- When debugging, identify the violated add-on contract first, then apply the smallest fix inside the complete final add-on file.
+```

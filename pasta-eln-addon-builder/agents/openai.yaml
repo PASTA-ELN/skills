@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pasta-ELN Addon Builder"
+  short_description: "Create and debug Pasta-ELN addons"
+  default_prompt: "Use $pasta-eln-addon-builder to design, create, or troubleshoot a Pasta-ELN addon."
