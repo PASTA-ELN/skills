@@ -17,6 +17,7 @@ Help users become confident users of PASTA-ELN, without lecturing:
 - [Verify report](lab-companion/verify-report.md): how to present the findings of verify_database
 - [Files not in the database](lab-companion/unscanned-files.md): scan, exclude the folder, or exclude the file type
 - [Extractors](lab-companion/extractors.md): unidentified items, failed extraction, legacy add-ons, testing one add-on
+- [Remove a tag](lab-companion/tags.md): why an unwanted tag stays in the tag choices and how to remove it
 
 ## Skills
 
