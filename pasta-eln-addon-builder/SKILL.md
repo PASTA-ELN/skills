@@ -35,9 +35,21 @@ If the user asks whether a short ChatGPT web prompt with GitHub links is feasibl
    - For debugging, identify the failing contract first, then incorporate the smallest relevant fix into the full add-on file.
    - For reviews, check return shape, metadata shape, style handling, imports, GUI-thread assumptions, file encoding, dependency availability, and error handling.
 
+5. Keep extractors good enough, not perfect:
+   - Roughly 5 `metaVendor` entries are sufficient (e.g. file type, size, and a few fields like author, title, dates). Do not try to extract everything the format offers.
+   - Crop `content` to 500 characters (`MAX_CONTENT = 500`); Pasta-ELN crops it further.
+   - Prefer a short implementation: use an established library when one exists, and a simple approach over a complete parser of the format.
+   - It is fine when some files fail: catch the exception and return a short `content` such as `'Could not read ...'` instead of adding special cases. Stop polishing once most files of the corpus work.
+
+6. Show the result to the user for approval (extractors):
+   - Run `use(...)` on a sample file of the target format, once per style recipe, and present the full result. If you cannot execute code, give the user the snippet from "Previewing an Extractor Result" in [references/addon-development.md](references/addon-development.md) and ask them to share its output.
+   - Show `image` visually: save it to `/tmp/preview_<extension>.<svg|png|jpg>` (decode a base64 data URL; also render an `.svg` to `.png` if it cannot be viewed directly), view it, and give the user the full `/tmp/...` paths so they can inspect the files themselves. Show `content` rendered or verbatim.
+   - Show the complete `style`, `metaVendor`, and `metaUser` as they are returned. Do not summarize, truncate, or filter them.
+   - Ask the user to approve or change the preview, the style recipes, and each metadata entry. Do not declare the add-on finished before the user has approved it.
+
 ## Add-on Contracts
 
-Extractor modules should usually expose `use(filePath, style={'main':''}, saveFileName=None)` and return a Python dict with at least `style`, `metaVendor`, and `metaUser`; include `image` when the add-on creates preview content. Some extractors also expose `data(filePath, style)` for dataframe access.
+Extractor modules should usually expose `use(filePath, style={'main':''}, saveFileName=None)` and return a Python dict with `style`, `metaVendor`, and `metaUser`, plus at least one of `image` (SVG string or base64 data URL preview) or `content` (Markdown string); returning both is allowed. Some extractors also expose `data(filePath, style)` for dataframe access.
 
 `metaVendor` and `metaUser` must be real Python dict/list structures made of serializable primitive values, not JSON strings, markdown JSON blocks, `json.dumps(...)` output, or pasted JSON fragments with invalid Python syntax.
 
